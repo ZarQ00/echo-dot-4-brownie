@@ -50,9 +50,11 @@ amzn_verify_code_internal / amzn_verify_unlock / amzn_verify_onetime_unlock_code
 fdt checksign [<addr>] - check FIT signature
 ```
 
-**Verdict:** the bug is not "similar", it is the same code. The mechanism is FIT-format
-dependent, not SoC dependent, so it is structurally applicable to `brownie`, including its
-`-recovery` configs.
+**Verdict:** the bug is not "similar", it is the same code. But code is not a trigger: the
+transform needs a partial `hashed-nodes` list, and `brownie`'s `uboot.img` declares
+`hashed-nodes = "/"` with the string block covered as well. Whole tree signed, nothing left
+outside to repoint at. Present and inert unless another image type with a partial list turns
+up (see `docs/05-cve-2026-46728.md`).
 
 **But** the Dot 5 exploit reaches that code through a preloader that exposes USB serial
 `0E8D:2000` and accepts `D7` (upload) / `D5` (jump) without authentication. `brownie`'s

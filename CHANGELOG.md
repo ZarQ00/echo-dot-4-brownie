@@ -2,6 +2,21 @@
 
 All dates UTC. Newest first. This file is the short version; details live in `docs/`.
 
+## 2026-12-04 — Tooling published; CVE-2026-46728 marked inert on `brownie`
+
+- `tools/` now carries the host side of the setup: tunnel client and MediaTek handshake
+  (`mtk.py`), enumeration capture (`listen.py`), read-only security probe (`brom_info.py`),
+  FIT upload (`brom_fit_upload.py`), DA upload/jump (`brom_jump_da.py`), fastboot client
+  (`fb.py`) and FIT dump (`fdt_dump.py`). No firmware images or third-party binaries.
+- Bridge host and image paths are configurable through `DOT_BRIDGE`, `DOT_UBOOT_IMG`,
+  `DOT_DA_PAYLOAD` and `DOT_CAPTURE`; no private addresses in the code.
+- Measured correction: `uboot.img` declares `hashed-nodes = "/"` and hashes the string
+  block, so the Dot 5 `archive/` transform has no unhashed node to abuse. The vulnerable
+  code is present; the trigger is not. `docs/02` and `docs/05` updated.
+- Documented `0xFFF7` as this preloader's own refusal code (not an MTK status), and closed
+  the "D5 failed because of leftover bytes" hypothesis: the 612-byte DA is refused at load
+  time, the genuine FIT is accepted and jumps.
+
 ## 2026-12-04 — Repository published
 
 - Public research log created. No new technical findings; consolidating what exists.

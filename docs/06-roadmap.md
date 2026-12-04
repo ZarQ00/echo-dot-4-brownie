@@ -55,11 +55,15 @@ the chain ends at a fixed RSA-2048 key inside `uboot.img`. See `docs/11-unlock-c
 
 ## Track C — U-Boot (weeks, low risk to the unit)
 
-- [ ] Port the FIT `archive/` transform to `brownie`'s build (including `-recovery`).
-      This is mechanical once a staging primitive exists; it is listed here because it can be
-      developed and tested offline against the extracted images.
+- [ ] ~~Port the FIT `archive/` transform to `brownie`'s build~~. **Blocked by the image
+      itself:** `uboot.img` uses `hashed-nodes = "/"` and covers the string block, so there
+      is no unhashed node to repoint at. Revisit only if a FIT with a partial list appears
+      (other image types, another build, `-recovery` configs).
 - [ ] Identify every config node in `brownie`'s `boot.img` and confirm the board-revision
       selection path, so a modified image lands on the right config.
+- [ ] Malformed-FIT battery against the preloader: unknown `algo`, empty `value`, empty
+      `hashed-nodes`, out-of-range `hashed-strings`, external `data-position`. SRAM only,
+      a failed upload needs a 12 V cycle. Harness: `tools/brom_fit_upload.py`.
 
 ## Track D — hardware (last resort)
 

@@ -28,11 +28,13 @@ Companion device used for comparison: Echo Dot 5 (`cannoli`, MT8519), same build
 
 1. **The firmware is fully obtainable.** OTA packages are public records; we extracted
    `payload.bin` and mapped every partition (see `docs/01-device.md`).
-2. **The Dot 5's unlock bug is present in the Dot 4's U-Boot.** `CVE-2026-46728` relies on
-   an unsigned `hashed-nodes` list inside the FIT image. The same strings and the same
-   Amazon verification functions (`amzn_verify_unlock`, `amzn_verify_onetime_unlock_code`,
-   `fit_config_check_sig`) exist in `brownie`'s `uboot.img` (`docs/02-firmware-diff.md`,
-   `docs/05-cve-2026-46728.md`).
+2. **The Dot 5's unlock bug exists in the Dot 4 code, but its trigger does not.**
+   `CVE-2026-46728` needs a partial `hashed-nodes` list inside the FIT image. The same
+   strings and Amazon verification functions (`amzn_verify_unlock`,
+   `amzn_verify_onetime_unlock_code`, `fit_config_check_sig`) exist in `brownie`'s
+   `uboot.img`, but its configuration uses `hashed-nodes = "/"`: the whole tree is
+   hashed, so moving a payload under `archive/` changes what is signed. Measured against
+   the actual image, not inferred (`docs/05-cve-2026-46728.md`).
 3. **Hardware access works, by USB not UART.** No console was found: the six-pad cluster
    under the rubber base is a manufacturing test/programming face carrying USB, 12 V and
    GND. An ESP32-S3 acting as USB host on those pads enumerates the device and drives a real
@@ -98,9 +100,17 @@ Open an issue with logs, or a PR against `docs/`.
 
 ```
 docs/       findings, one topic per file (08 = prior art, 09 = preloader transport)
-tools/      scripts we actually used (UART logger, ESP32 bridge)
+tools/      host-side scripts + ESP32 bridge; see tools/README.md
 capturas/   raw capture logs referenced by the docs
 ```
+
+## Tooling
+
+The transport is reproducible in an afternoon: an ESP32-S3 as USB host on the Dot's pads,
+two TCP ports, and [`tools/`](tools/README.md) for the framing, the MediaTek handshake, the
+`0xD7`/`0xD5` download sequence and a minimal fastboot client. No firmware images or
+third-party binaries are vendored; the FIT is extracted from the public OTA and the DA
+comes from `mtkclient`.
 
 ## What is *not* in this repository
 
