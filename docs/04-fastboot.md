@@ -17,7 +17,9 @@ Bootloader: Amazon/MediaTek, locked.
 `fastboot 0.4` with a real `max-download-size` means the protocol layer is alive and the
 device is willing to talk. It does **not** mean we can write anything:
 
-- `flash:` is rejected.
+- `flash:` is rejected for every partition whose handler is gated, with one documented
+  exception: `flash:otucert` has its own handler that accepts a 592-byte payload. See
+  `docs/10-otucert-accepted.md`.
 - `unlock` requires a token signed by Amazon; there is no `fastboot oem unlock` that we can
   satisfy ourselves.
 - The command set is restricted to the subset Amazon ships — no vendor commands that expose

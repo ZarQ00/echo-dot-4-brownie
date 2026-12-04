@@ -38,14 +38,19 @@ Companion device used for comparison: Echo Dot 5 (`cannoli`, MT8519), same build
    GND. An ESP32-S3 acting as USB host on those pads enumerates the device and drives a real
    fastboot session (`docs/03-hardware-access.md`).
 4. **But the bootloader is locked down.** `fastboot 0.4` answers, `max-download-size`
-   is `0x01e00000` (30 MB), yet the command set is restricted: no `flash:`, no `unlock`
-   without an Amazon-signed token (`docs/04-fastboot.md`).
+   is `0x01e00000` (30 MB), yet the command set is restricted: no `flash:` to real
+   partitions, no `unlock` without an Amazon-signed token (`docs/04-fastboot.md`).
 5. **The preloader download mode exists and is signature-gated.** Across 255 enumerations
    the device exposes only `0E8D:2000` (preloader) and `1949:02B0` (fastboot) — never
    `0E8D:0003` bootrom. The preloader speaks the full MediaTek download protocol and accepts
    an upload, then returns `0x0000` for the genuine OTA payload and `0xFFF3` for a modified
    one, even with the FIT hash recomputed. Signature, not hash
    (`docs/09-preloader-transport.md`).
+6. **One flash handler does accept input.** `flash:otucert` takes a base64 payload that
+   decodes to exactly 592 bytes and answers `OKAYsuccess` — 592 bytes of random noise
+   included. It validates length, not content, and stages the blob in RAM. The signature
+   check happens later, in a separate cross-check that reads a public key which is zero in
+   this build (`docs/10-otucert-accepted.md`).
 
 ## The wall
 

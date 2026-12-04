@@ -33,9 +33,14 @@ cost/benefit, cheapest and least destructive first.
 - [ ] Disassemble `amzn_verify_code_internal` in `uboot.img` and answer one question: is the
       unlock certificate **anchored** to an Amazon root, or **supplied by the caller**? No
       embedded X.509 certificate was found in the image, which makes "supplied" plausible.
-- [ ] `getvar:unlock_code` answers while locked. Determine what it is derived from and
-      whether `flash:otucert` / `flash:otucode` are dispatched before the `flash:` gate.
-      Any `flash:` probe writes state — needs the owner's explicit go-ahead, one shot.
+- [x] Determine whether `flash:otucert` / `flash:otucode` are dispatched before the `flash:`
+      gate. **They are.** `flash:otucert` accepts a 592-byte base64 payload and returns
+      `OKAYsuccess` — the handler checks length only and copies to a RAM buffer, with no
+      cryptographic validation. See `docs/10-otucert-accepted.md`.
+- [ ] Place a correctly sized `otucode` (256 bytes) next to the `otucert` and record the
+      failure mode of the cross-check. Any `flash:` probe writes bootloader state — needs the
+      owner's explicit go-ahead, one shot.
+- [ ] `getvar:unlock_code` answers while locked. Determine what it is derived from.
 
 ## Track C — U-Boot (weeks, low risk to the unit)
 
