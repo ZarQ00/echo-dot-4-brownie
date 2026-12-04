@@ -1,0 +1,148 @@
+[   3.741s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[   3.741s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[   7.732s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[   7.732s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  11.733s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  11.733s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  15.736s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  15.736s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  19.736s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  19.736s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  23.735s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  23.735s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  27.736s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  27.736s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  31.738s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  31.738s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  35.742s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  35.742s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  39.742s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  39.742s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  43.740s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  43.740s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  47.740s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  47.740s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  51.742s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  51.742s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  55.751s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  55.751s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  59.750s] [pull] pulldown=0% (1 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  59.750s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  63.745s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  63.745s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  67.746s] [pull] pulldown=0% (0 flancos) pullup=0% (1 flancos) libre=0% (0 flancos)
+[  67.746s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  71.747s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  71.747s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  75.747s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  75.747s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  79.750s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  79.750s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  83.750s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  83.750s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  87.877s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  87.877s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  91.777s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  91.777s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  95.751s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[  95.751s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[  99.753s] [pull] pulldown=0% (0 flancos) pullup=0% (5 flancos) libre=0% (0 flancos)
+[  99.753s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[ 103.754s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[ 103.755s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[ 107.755s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[ 107.755s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[ 111.765s] [pull] pulldown=0% (0 flancos) pullup=0% (0 flancos) libre=0% (0 flancos)
+[ 111.765s]   => EMPUJADA ABAJO: linea en nivel bajo fijo
+[ 115.758s] [pull] pulldown=0% (0 flancos) pullup=26% (805 flancos) libre=6% (528 flancos)
+[ 115.758s]   => INTERMEDIO: driver debil o ruido
+[ 119.758s] [pull] pulldown=0% (0 flancos) pullup=26% (737 flancos) libre=6% (440 flancos)
+[ 119.758s]   => INTERMEDIO: driver debil o ruido
+[ 123.760s] [pull] pulldown=0% (0 flancos) pullup=27% (739 flancos) libre=6% (642 flancos)
+[ 123.760s]   => INTERMEDIO: driver debil o ruido
+[ 127.760s] [pull] pulldown=0% (0 flancos) pullup=24% (710 flancos) libre=6% (510 flancos)
+[ 127.760s]   => INTERMEDIO: driver debil o ruido
+[ 131.761s] [pull] pulldown=0% (0 flancos) pullup=26% (705 flancos) libre=6% (436 flancos)
+[ 131.761s]   => INTERMEDIO: driver debil o ruido
+[ 135.763s] [pull] pulldown=0% (0 flancos) pullup=25% (689 flancos) libre=5% (404 flancos)
+[ 135.763s]   => INTERMEDIO: driver debil o ruido
+[ 139.763s] [pull] pulldown=0% (0 flancos) pullup=25% (703 flancos) libre=6% (601 flancos)
+[ 139.763s]   => INTERMEDIO: driver debil o ruido
+[ 143.764s] [pull] pulldown=0% (0 flancos) pullup=24% (727 flancos) libre=7% (617 flancos)
+[ 143.764s]   => INTERMEDIO: driver debil o ruido
+[ 147.769s] [pull] pulldown=0% (0 flancos) pullup=26% (747 flancos) libre=5% (855 flancos)
+[ 147.769s]   => INTERMEDIO: driver debil o ruido
+[ 151.766s] [pull] pulldown=0% (0 flancos) pullup=24% (669 flancos) libre=6% (663 flancos)
+[ 151.766s]   => INTERMEDIO: driver debil o ruido
+[ 155.767s] [pull] pulldown=0% (0 flancos) pullup=26% (759 flancos) libre=6% (503 flancos)
+[ 155.767s]   => INTERMEDIO: driver debil o ruido
+[ 159.768s] [pull] pulldown=0% (0 flancos) pullup=26% (738 flancos) libre=6% (534 flancos)
+[ 159.768s]   => INTERMEDIO: driver debil o ruido
+[ 163.770s] [pull] pulldown=0% (0 flancos) pullup=26% (679 flancos) libre=8% (604 flancos)
+[ 163.770s]   => INTERMEDIO: driver debil o ruido
+[ 167.778s] [pull] pulldown=0% (0 flancos) pullup=27% (798 flancos) libre=7% (520 flancos)
+[ 167.778s]   => INTERMEDIO: driver debil o ruido
+[ 171.772s] [pull] pulldown=0% (0 flancos) pullup=26% (748 flancos) libre=7% (408 flancos)
+[ 171.772s]   => INTERMEDIO: driver debil o ruido
+[ 175.772s] [pull] pulldown=0% (0 flancos) pullup=27% (768 flancos) libre=7% (487 flancos)
+[ 175.772s]   => INTERMEDIO: driver debil o ruido
+[ 179.772s] [pull] pulldown=0% (0 flancos) pullup=27% (773 flancos) libre=7% (682 flancos)
+[ 179.773s]   => INTERMEDIO: driver debil o ruido
+[ 183.774s] [pull] pulldown=0% (0 flancos) pullup=27% (728 flancos) libre=7% (677 flancos)
+[ 183.774s]   => INTERMEDIO: driver debil o ruido
+[ 187.775s] [pull] pulldown=0% (0 flancos) pullup=26% (589 flancos) libre=8% (1832 flancos)
+[ 187.775s]   => INTERMEDIO: driver debil o ruido
+[ 191.788s] [pull] pulldown=1% (1237 flancos) pullup=100% (0 flancos) libre=51% (657 flancos)
+[ 191.788s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 195.796s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=50% (282 flancos)
+[ 195.796s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 199.788s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=50% (260 flancos)
+[ 199.788s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 203.778s] [pull] pulldown=14% (633 flancos) pullup=82% (2108 flancos) libre=50% (222 flancos)
+[ 203.778s]   => INTERMEDIO: driver debil o ruido
+[ 207.790s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=49% (182 flancos)
+[ 207.790s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 211.791s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=47% (252 flancos)
+[ 211.791s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 215.805s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=46% (218 flancos)
+[ 215.805s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 219.802s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=46% (239 flancos)
+[ 219.802s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 223.794s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=50% (223 flancos)
+[ 223.794s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 227.795s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=50% (251 flancos)
+[ 227.795s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 231.796s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=50% (217 flancos)
+[ 231.796s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 235.797s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=50% (240 flancos)
+[ 235.797s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 239.798s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=50% (221 flancos)
+[ 239.798s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 243.799s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=50% (255 flancos)
+[ 243.799s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 247.800s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=50% (221 flancos)
+[ 247.801s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 251.807s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=49% (235 flancos)
+[ 251.807s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 255.802s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=45% (232 flancos)
+[ 255.802s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 259.803s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=49% (233 flancos)
+[ 259.803s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 263.805s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=49% (216 flancos)
+[ 263.805s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 267.805s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=45% (230 flancos)
+[ 267.805s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 271.817s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=45% (234 flancos)
+[ 271.817s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 275.814s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=45% (253 flancos)
+[ 275.814s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 279.807s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=49% (244 flancos)
+[ 279.807s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 283.807s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=45% (254 flancos)
+[ 283.807s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 287.810s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=48% (270 flancos)
+[ 287.810s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 291.811s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=45% (249 flancos)
+[ 291.811s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)
+[ 295.811s] [pull] pulldown=0% (0 flancos) pullup=100% (0 flancos) libre=49% (231 flancos)
+[ 295.811s]   => FLOTANDO: no llega ningun driver (cable mal / pin equivocado)

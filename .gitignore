@@ -1,0 +1,19 @@
+# Amazon firmware and extracted partitions — never commit
+brownie/
+cannoli/
+payload.bin
+*.img
+*.zip
+
+# Binary blobs except the small text captures
+*.bin
+!capturas/*.bin
+
+# Local tooling and build output
+firmware/
+mtkclient/
+venv-mtk/
+.pio/
+__pycache__/
+*.pyc
+.venv/

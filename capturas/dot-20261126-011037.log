@@ -1,0 +1,163 @@
+[   2.409s] [sweep] baud=2400 bytes=1 ascii=0 ff=0 00=1
+[   2.409s]   hex: 0
+[   2.409s]   txt: 
+[   2.409s] [sweep] probando 4800 8N1
+[   5.442s] [sweep] baud=4800 bytes=1 ascii=0 ff=0 00=1
+[   5.442s]   hex: 0
+[   5.442s]   txt: 
+[   5.469s] [sweep] probando 9600 8N1
+[   8.421s] [sweep] baud=9600 bytes=1 ascii=0 ff=0 00=1
+[   8.421s]   hex: 0
+[   8.421s]   txt: 
+[   8.454s] [sweep] probando 19200 8N1
+[  11.450s] [sweep] baud=19200 bytes=1 ascii=0 ff=0 00=1
+[  11.450s]   hex: 0
+[  11.450s]   txt: 
+[  11.500s] [sweep] probando 38400 8N1
+[  14.518s] [sweep] baud=38400 bytes=1 ascii=0 ff=0 00=1
+[  14.518s]   hex: 0
+[  14.518s]   txt: 
+[  14.527s] [sweep] probando 57600 8N1
+[  17.547s] [sweep] baud=57600 bytes=1 ascii=0 ff=0 00=1
+[  17.547s]   hex: 0
+[  17.547s]   txt: 
+[  17.589s] [sweep] probando 115200 8N1
+[  20.626s] [sweep] baud=115200 bytes=0 ascii=0 ff=0 00=0
+[  20.626s]   hex: 
+[  20.626s]   txt: 
+[  20.657s] [sweep] probando 230400 8N1
+[  23.601s] [sweep] baud=230400 bytes=0 ascii=0 ff=0 00=0
+[  23.601s]   hex: 
+[  23.659s]   txt: 
+[  23.661s] [sweep] probando 250000 8N1
+[  26.626s] [sweep] baud=250000 bytes=0 ascii=0 ff=0 00=0
+[  26.626s]   hex: 
+[  26.830s]   txt: 
+[  26.831s] [sweep] probando 460800 8N1
+[  29.706s] [sweep] baud=460800 bytes=0 ascii=0 ff=0 00=0
+[  29.706s]   hex: 
+[  29.706s]   txt: 
+[  29.717s] [sweep] probando 921600 8N1
+[  32.737s] [sweep] baud=921600 bytes=868 ascii=56 ff=43 00=397
+[  32.737s]   hex: 00 00 00 00 00 00 00 00 0
+[  32.737s]   txt: x~>|4(?~@@`<R.@0P0~x`|0h@^}Bx~ @ @@  ?.x`P` B`8R88x~+|x ? 
+[  32.737s] [sweep] FIN
+[  92.737s] [sweep] probando 2400 8N1
+[  95.738s] [sweep] baud=2400 bytes=1 ascii=0 ff=0 00=1
+[  95.738s]   hex: 0
+[  95.740s]   txt: 
+[  95.771s] [sweep] probando 4800 8N1
+[  98.772s] [sweep] baud=4800 bytes=1 ascii=0 ff=0 00=1
+[  98.772s]   hex: 0
+[  98.774s]   txt: 
+[  98.807s] [sweep] probando 9600 8N1
+[ 101.808s] [sweep] baud=9600 bytes=1 ascii=0 ff=0 00=1
+[ 101.808s]   hex: 0
+[ 101.809s]   txt: 
+[ 101.840s] [sweep] probando 19200 8N1
+[ 104.842s] [sweep] baud=19200 bytes=74 ascii=1 ff=5 00=52
+[ 104.842s]   hex: 00 00 00 00 ff 00 f8 00 0
+[ 104.844s]   txt: `
+[ 104.873s] [sweep] probando 38400 8N1
+[ 107.877s] [sweep] baud=38400 bytes=183 ascii=2 ff=6 00=143
+[ 107.877s]   hex: 00 fc 00 00 00 00 00 00 0
+[ 107.879s]   txt: Ho
+[ 107.904s] [sweep] probando 57600 8N1
+[ 110.907s] [sweep] baud=57600 bytes=237 ascii=1 ff=39 00=159
+[ 110.907s]   hex: 00 00 fc 00 00 00 00 00 0
+[ 110.908s]   txt: @
+[ 110.947s] [sweep] probando 115200 8N1
+[ 113.939s] [sweep] baud=115200 bytes=0 ascii=0 ff=0 00=0
+[ 113.939s]   hex: 
+[ 113.943s]   txt: 
+[ 113.973s] [sweep] probando 230400 8N1
+[ 116.976s] [sweep] baud=230400 bytes=240 ascii=1 ff=0 00=237
+[ 116.976s]   hex: 00 00 00 00 00 00 00 00 0
+[ 116.994s]   txt: z
+[ 117.008s] [sweep] probando 250000 8N1
+[ 120.010s] [sweep] baud=250000 bytes=0 ascii=0 ff=0 00=0
+[ 120.010s]   hex: 
+[ 120.021s]   txt: 
+[ 120.044s] [sweep] probando 460800 8N1
+[ 123.048s] [sweep] baud=460800 bytes=0 ascii=0 ff=0 00=0
+[ 123.048s]   hex: 
+[ 123.056s]   txt: 
+[ 123.084s] [sweep] probando 921600 8N1
+[ 126.086s] [sweep] baud=921600 bytes=0 ascii=0 ff=0 00=0
+[ 126.086s]   hex: 
+[ 126.103s]   txt: 
+[ 126.105s] [sweep] FIN
+[ 186.127s] [sweep] probando 2400 8N1
+[ 189.129s] [sweep] baud=2400 bytes=1 ascii=0 ff=0 00=1
+[ 189.129s]   hex: 0
+[ 189.131s]   txt: 
+[ 189.161s] [sweep] probando 4800 8N1
+[ 192.175s] [sweep] baud=4800 bytes=1 ascii=0 ff=0 00=1
+[ 192.175s]   hex: 0
+[ 192.176s]   txt: 
+[ 192.195s] [sweep] probando 9600 8N1
+[ 195.199s] [sweep] baud=9600 bytes=1 ascii=0 ff=0 00=1
+[ 195.199s]   hex: 0
+[ 195.201s]   txt: 
+[ 195.233s] [sweep] probando 19200 8N1
+[ 198.235s] [sweep] baud=19200 bytes=1 ascii=0 ff=0 00=1
+[ 198.235s]   hex: 0
+[ 198.236s]   txt: 
+[ 198.267s] [sweep] probando 38400 8N1
+[ 201.270s] [sweep] baud=38400 bytes=1 ascii=0 ff=0 00=1
+[ 201.270s]   hex: 0
+[ 201.275s]   txt: 
+[ 201.304s] [sweep] probando 57600 8N1
+[ 204.308s] [sweep] baud=57600 bytes=1 ascii=0 ff=0 00=1
+[ 204.308s]   hex: 0
+[ 204.309s]   txt: 
+[ 204.339s] [sweep] probando 115200 8N1
+[ 207.342s] [sweep] baud=115200 bytes=0 ascii=0 ff=0 00=0
+[ 207.342s]   hex: 
+[ 207.346s]   txt: 
+[ 207.375s] [sweep] probando 230400 8N1
+[ 210.380s] [sweep] baud=230400 bytes=0 ascii=0 ff=0 00=0
+[ 210.380s]   hex: 
+[ 210.385s]   txt: 
+[ 210.413s] [sweep] probando 250000 8N1
+[ 213.417s] [sweep] baud=250000 bytes=0 ascii=0 ff=0 00=0
+[ 213.417s]   hex: 
+[ 213.423s]   txt: 
+[ 213.452s] [sweep] probando 460800 8N1
+[ 216.455s] [sweep] baud=460800 bytes=426 ascii=10 ff=28 00=189
+[ 216.455s]   hex: 00 00 fe fe 0e 00 00 00 0
+[ 216.456s]   txt:  A OF!3'D8
+[ 216.483s] [sweep] probando 921600 8N1
+[ 219.494s] [sweep] baud=921600 bytes=1479 ascii=98 ff=94 00=631
+[ 219.494s]   hex: 00 00 00 ff ff ff fe ff f
+[ 219.497s]   txt: `@pth|u~@`?A(`?@`zC`pp???/.>@`@@@@p{>><|><~@x @@.JWp (Bx .8?
+[ 219.500s] [sweep] FIN
+[ 279.672s] [sweep] probando 2400 8N1
+[ 282.522s] [sweep] baud=2400 bytes=1 ascii=0 ff=0 00=1
+[ 282.522s]   hex: 0
+[ 282.523s]   txt: 
+[ 282.553s] [sweep] probando 4800 8N1
+[ 285.558s] [sweep] baud=4800 bytes=1 ascii=0 ff=0 00=1
+[ 285.558s]   hex: 0
+[ 285.558s]   txt: 
+[ 285.588s] [sweep] probando 9600 8N1
+[ 288.594s] [sweep] baud=9600 bytes=1 ascii=0 ff=0 00=1
+[ 288.594s]   hex: 0
+[ 288.595s]   txt: 
+[ 288.623s] [sweep] probando 19200 8N1
+[ 291.629s] [sweep] baud=19200 bytes=1 ascii=0 ff=0 00=1
+[ 291.629s]   hex: 0
+[ 291.630s]   txt: 
+[ 291.657s] [sweep] probando 38400 8N1
+[ 294.664s] [sweep] baud=38400 bytes=1 ascii=0 ff=0 00=1
+[ 294.664s]   hex: 0
+[ 294.665s]   txt: 
+[ 294.694s] [sweep] probando 57600 8N1
+[ 297.698s] [sweep] baud=57600 bytes=1 ascii=0 ff=0 00=1
+[ 297.698s]   hex: 0
+[ 297.699s]   txt: 
+[ 297.730s] [sweep] probando 115200 8N1
+[ 300.732s] [sweep] baud=115200 bytes=0 ascii=0 ff=0 00=0
+[ 300.732s]   hex: 
+[ 300.737s]   txt: 
+[ 300.766s] [sweep] probando 230400 8N1

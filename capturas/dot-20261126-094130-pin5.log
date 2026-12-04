@@ -1,0 +1,6 @@
+== ventanas: 69
+min global: 0 max flancos: 0 max bytes: 0 max err: 0
+== lineas no-stat: 3
+| [adc] cliente conectado
+| ok baud=115200 spb=8.68
+| ok

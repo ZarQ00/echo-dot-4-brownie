@@ -1,0 +1,163 @@
+[sweep] baud=2400 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 4800 8N1
+[sweep] baud=4800 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 9600 8N1
+[sweep] baud=9600 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 19200 8N1
+[sweep] baud=19200 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 38400 8N1
+[sweep] baud=38400 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 57600 8N1
+[sweep] baud=57600 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 115200 8N1
+[sweep] baud=115200 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 230400 8N1
+[sweep] baud=230400 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 250000 8N1
+[sweep] baud=250000 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 460800 8N1
+[sweep] baud=460800 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 921600 8N1
+[sweep] baud=921600 bytes=868 ascii=56 ff=43 00=397
+  hex: 00 00 00 00 00 00 00 00 0
+  txt: x~>|4(?~@@`<R.@0P0~x`|0h@^}Bx~ @ @@  ?.x`P` B`8R88x~+|x ? 
+[sweep] FIN
+[sweep] probando 2400 8N1
+[sweep] baud=2400 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 4800 8N1
+[sweep] baud=4800 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 9600 8N1
+[sweep] baud=9600 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 19200 8N1
+[sweep] baud=19200 bytes=74 ascii=1 ff=5 00=52
+  hex: 00 00 00 00 ff 00 f8 00 0
+  txt: `
+[sweep] probando 38400 8N1
+[sweep] baud=38400 bytes=183 ascii=2 ff=6 00=143
+  hex: 00 fc 00 00 00 00 00 00 0
+  txt: Ho
+[sweep] probando 57600 8N1
+[sweep] baud=57600 bytes=237 ascii=1 ff=39 00=159
+  hex: 00 00 fc 00 00 00 00 00 0
+  txt: @
+[sweep] probando 115200 8N1
+[sweep] baud=115200 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 230400 8N1
+[sweep] baud=230400 bytes=240 ascii=1 ff=0 00=237
+  hex: 00 00 00 00 00 00 00 00 0
+  txt: z
+[sweep] probando 250000 8N1
+[sweep] baud=250000 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 460800 8N1
+[sweep] baud=460800 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 921600 8N1
+[sweep] baud=921600 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] FIN
+[sweep] probando 2400 8N1
+[sweep] baud=2400 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 4800 8N1
+[sweep] baud=4800 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 9600 8N1
+[sweep] baud=9600 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 19200 8N1
+[sweep] baud=19200 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 38400 8N1
+[sweep] baud=38400 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 57600 8N1
+[sweep] baud=57600 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 115200 8N1
+[sweep] baud=115200 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 230400 8N1
+[sweep] baud=230400 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 250000 8N1
+[sweep] baud=250000 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 460800 8N1
+[sweep] baud=460800 bytes=426 ascii=10 ff=28 00=189
+  hex: 00 00 fe fe 0e 00 00 00 0
+  txt:  A OF!3'D8
+[sweep] probando 921600 8N1
+[sweep] baud=921600 bytes=1479 ascii=98 ff=94 00=631
+  hex: 00 00 00 ff ff ff fe ff f
+  txt: `@pth|u~@`?A(`?@`zC`pp???/.>@`@@@@p{>><|><~@x @@.JWp (Bx .8?
+[sweep] FIN
+[sweep] probando 2400 8N1
+[sweep] baud=2400 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 4800 8N1
+[sweep] baud=4800 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 9600 8N1
+[sweep] baud=9600 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 19200 8N1
+[sweep] baud=19200 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 38400 8N1
+[sweep] baud=38400 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 57600 8N1
+[sweep] baud=57600 bytes=1 ascii=0 ff=0 00=1
+  hex: 0
+  txt: 
+[sweep] probando 115200 8N1
+[sweep] baud=115200 bytes=0 ascii=0 ff=0 00=0
+  hex: 
+  txt: 
+[sweep] probando 230400 8N1
