@@ -31,3 +31,11 @@ All dates UTC. Newest first. This file is the short version; details live in `do
   **CVE-2026-46728** (`hashed-nodes` outside the signature) in `brownie`.
 - Identified the blocker: no preloader in the Dot 4 OTA, so the Dot 5 entry point does not
   exist here.
+
+## 2026-12-04 — Repository cleanup after first publish
+
+- ESP32 bridge moved to `tools/esp32-dot-bridge/` with a PlatformIO-compatible `src/`
+  layout (the flat copy would not build with `pio run`).
+- Removed the duplicated bridge directory at the repository root.
+- Added the public firmware record URLs to `docs/01-device.md` so the OTA packages can
+  actually be fetched by someone reproducing the diff.

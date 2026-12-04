@@ -18,6 +18,19 @@ Comparison device: Echo Dot 5, codename `cannoli`, MT8519, same build 8349
 (sha256 `a55e7223383ec0c3987b0bcdda4105049a5433b11b1ef3d0053566b10f5996d9`,
 matching the public `cannoli-os-builder` pin).
 
+## Where to get the packages
+
+These are public firmware records, not leaks. We link to them and publish hashes; we do
+not redistribute the images themselves.
+
+- `brownie` (Dot 4):
+  https://ftvdb.com/echo/firmware/com.amazon.brownie.android.os/799f78eebae48b3002cc92299861a88d-13323246980-fire-os-6-5-7-5-ns6575-8349-2026-10-27/
+- `cannoli` (Dot 5):
+  https://ftvdb.com/echo/firmware/com.amazon.cannoli.android.os/0bf96b3cd8fca30fdd12f61208e44d76-13323246980-fire-os-6-5-7-5-ns6575-8349-2026-10-27/
+
+Check the sha256 of whatever you download against the table above before analysing it. If it
+does not match, you have a different build and the comparisons in `docs/02` will not line up.
+
 ## OTA format
 
 The package is a ZIP containing `payload.bin`, an Android OTA payload
