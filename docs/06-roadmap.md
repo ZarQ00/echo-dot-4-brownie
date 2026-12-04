@@ -28,7 +28,11 @@ cost/benefit, cheapest and least destructive first.
       of the preloader (it is not in the OTA and bootrom access is unavailable), so this may
       only be answerable from a physical NAND dump.
 
-## Track B2 — vendor unlock path in U-Boot (offline, no device risk)
+## Track B2 — vendor unlock path in U-Boot (closed: anchored)
+
+**Outcome:** the path is reachable and useless. The certificate stages, the handler runs, and
+the chain ends at a fixed RSA-2048 key inside `uboot.img`. See `docs/11-unlock-chain.md`.
+
 
 - [x] Disassemble `amzn_verify_code_internal` in `uboot.img` and answer one question: is the
       unlock certificate **anchored** to an Amazon root, or **supplied by the caller**?
@@ -40,9 +44,13 @@ cost/benefit, cheapest and least destructive first.
       gate. **They are.** `flash:otucert` accepts a 592-byte base64 payload and returns
       `OKAYsuccess` — the handler checks length only and copies to a RAM buffer, with no
       cryptographic validation. See `docs/10-otucert-accepted.md`.
-- [ ] Place a correctly sized `otucode` (256 bytes) next to the `otucert` and record the
-      failure mode of the cross-check. Any `flash:` probe writes bootloader state — needs the
-      owner's explicit go-ahead, one shot.
+- [x] Place a correctly sized `otucode` (256 bytes) next to the `otucert`. Both are accepted
+      (`OKAYsuccess`), and `flash:unlock` is reachable — a wrong length returns `Invalid unlock
+      code length`, not `restricted command`. The cross-check then fails at the anchor.
+      See `docs/11-unlock-chain.md`.
+- [x] Establish whether the unlock path can be satisfied. **It cannot**, not without a
+      signature from the key embedded at `0x44ea7450`. Track B2 is closed for anyone without
+      Amazon's private key.
 - [ ] `getvar:unlock_code` answers while locked. Determine what it is derived from.
 
 ## Track C — U-Boot (weeks, low risk to the unit)

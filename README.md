@@ -60,7 +60,8 @@ the only pre-signature execution stage on this device is an RSA check that rejec
 modifications.** Bootrom is not exposed on retail units, so the usual MediaTek escape hatch
 does not exist here. The remaining doors are listed in `docs/06-roadmap.md`:
 
-- the vendor unlock path in U-Boot — is the certificate anchored, or supplied? (offline)
+- the vendor unlock path in U-Boot — answered: anchored, and closed
+  (`docs/11-unlock-chain.md`)
 - the key material inside `brhgptlk_*` (BL2/LK),
 - physical NAND access on a sacrificial unit.
 
