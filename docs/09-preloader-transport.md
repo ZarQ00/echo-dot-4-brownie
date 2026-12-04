@@ -71,6 +71,34 @@ is not checking a hash — it is checking an **RSA signature** over the image. A
 cannot be made acceptable by fixing the checksum, and the transport was proven perfect in the
 same run, so this is not a data-integrity artefact.
 
+## FIT parser surface: measured 2026-12-04
+
+The preloader parses the FIT header before it verifies anything, and the header fields are
+**not** covered by the signed hash. A battery of malformed variants was uploaded to see
+which fields are validated. Same transport, same 970,752-byte size, `0x200000`:
+
+| Variant | Changed | Load status | Reading |
+|---|---|---|---|
+| genuine | — | `0x0000` | accepted |
+| corrupt body | 1 region | `0xFFF3` | signature fails |
+| body + hash recomputed | hash field | `0xFFF3` | hash is not the check |
+| `signature` node renamed | node name | `0xFFF3` | node presence is not the check |
+| `off_dt_strings` → `0x00F00000` | header | `0xFFFF` | header rejected before verify |
+| `size_dt_strings` → `0x7FFFFFFF` | header | `0x0000` | **not validated, not used** |
+
+The last two rows are the asymmetric result. `off_dt_strings` is used to locate property
+names, so a lying value is caught and the header is rejected outright with a status code
+never seen on a well-formed image (`0xFFFF`). `size_dt_strings` is neither validated nor
+consumed by the verification path, so the image is accepted — because the signed content is
+byte-identical, not because anything was bypassed.
+
+Every variant that touched content inside `hashed-nodes="/"` returned `0xFFF3`, which is the
+same rejection the corrupt body gets. That is the control, and it confirms the rule: **the
+check is a signature over the image content, and the header cannot be used to escape it.**
+
+This closes the FIT line. There is no field to lie in that turns an unsigned payload into an
+accepted one.
+
 After a `D5` (JUMP_DA) with the genuine image, the device leaves preloader mode and
 re-enumerates as `1949:02B0 USB download gadget` — i.e. the download path really does hand
 control to the loaded payload. It works exactly as designed; it is simply designed to refuse
@@ -84,6 +112,9 @@ anything Amazon did not sign.
   `0E8D:0003` on this hardware. This is not "not yet found" — it is 255 enumerations with
   zero hits.
 - Hash-level FIT tampering. Signature, not hash.
+- FIT header tampering. Fields outside the signature are either rejected (`off_dt_strings`
+  → `0xFFFF`) or irrelevant to acceptance (`size_dt_strings` → `0x0000` on an otherwise
+  genuine image). Measured, see the table above.
 - The idea that the Dot 4 lacks a preloader download mode. It has one, and it is reachable.
 
 **Left open, in cost order:**
