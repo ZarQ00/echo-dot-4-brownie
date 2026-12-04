@@ -30,9 +30,12 @@ cost/benefit, cheapest and least destructive first.
 
 ## Track B2 — vendor unlock path in U-Boot (offline, no device risk)
 
-- [ ] Disassemble `amzn_verify_code_internal` in `uboot.img` and answer one question: is the
-      unlock certificate **anchored** to an Amazon root, or **supplied by the caller**? No
-      embedded X.509 certificate was found in the image, which makes "supplied" plausible.
+- [x] Disassemble `amzn_verify_code_internal` in `uboot.img` and answer one question: is the
+      unlock certificate **anchored** to an Amazon root, or **supplied by the caller**?
+      **Anchored.** The certificate carries its own RSA key at `cert+0x24`, but that key is
+      only trusted after a signature over `cert[0x000..0x150)` verifies against a fixed
+      RSA-2048 key embedded at `0x44ea7450` (length `0x127`). A self-signed certificate does
+      not pass. See `docs/10-otucert-accepted.md`.
 - [x] Determine whether `flash:otucert` / `flash:otucode` are dispatched before the `flash:`
       gate. **They are.** `flash:otucert` accepts a 592-byte base64 payload and returns
       `OKAYsuccess` — the handler checks length only and copies to a RAM buffer, with no

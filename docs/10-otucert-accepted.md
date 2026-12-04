@@ -56,9 +56,19 @@ This matches the static analysis exactly. `verify_set_otucert` at `0x44e14858`:
 
 The cryptographic work is elsewhere: the cross-check at `0x44e14988`, which calls the RSA
 verify routine at `0x44e14f5c` over a 0x150-byte payload plus a 0x100-byte signature, with
-`0x127` passed as the fifth argument. That routine reads its public key from a fixed `.data`
-address, `0x44eaa8c8`, which is **zero** in this build. No embedded X.509 certificate exists
-anywhere in `uboot.img`.
+`0x127` passed as the fifth argument.
+
+An earlier version of this note said the verifying key lived at `0x44eaa8c8` and was zero. That
+was wrong: `0x44eaa8c8` is a LibTomMath `ltc_mp` descriptor (its `name` field points at the
+string `"LibTomMath"`), fixed up by 53 `.rela.dyn` entries and copied to RAM at `0x44f05850`.
+It holds math function pointers, not key material. See `notas/RE-otucert-tlv.md` in the
+analysis tree.
+
+The real verifying key is a **fixed DER SubjectPublicKeyInfo at `0x44ea7450`**, 294 bytes,
+RSA-2048 with `e=65537`, returned by the getter at `0x44e44aa8` together with the length
+`0x127`. So `uboot.img` does carry an embedded RSA public key. It is not an X.509 certificate
+with a subject and validity dates, which is why the earlier header sweep missed it — but it is
+key material, and it is what anchors the chain.
 
 Two independent paths — a disassembler and a live device — agree on the same number, 592.
 That is the useful part of this result: the static analysis predicted the accepted length
@@ -77,11 +87,29 @@ before it was measured.
 - That the unlock path consumes the staged certificate at all.
 - That a certificate placed there survives a reboot. The buffer is RAM; the handler's name and
   the fixed address suggest it is volatile staging, not storage.
-- That anything is verified, or that verification can be satisfied. The key at `0x44eaa8c8` is
-  zero, and no other copy of it was found in the OTA images we hold.
+- That anything is verified, or that verification can be satisfied. The chain is anchored: the
+  certificate's own key, taken from `cert+0x24`, is only trusted after a signature over
+  `cert[0x000..0x150)` verifies against the fixed RSA-2048 key at `0x44ea7450`. Producing a
+  certificate that passes therefore requires a signature from the holder of the matching
+  private key, not merely a correctly sized blob.
 
 Placing a certificate is not unlocking the device. It is the difference between a wall and a
 locked door, and we can now reach the lock.
+
+## What the 592 bytes contain
+
+Per the disassembly (`notas/RE-otucert-tlv.md`), the buffer is:
+
+- `0x150` (336) bytes of signed content: an opaque 32-byte field at `0x00` that is never read,
+  a length at `0x20`, and a DER public key at `0x24`.
+- `0x100` (256) bytes of RSA-2048 signature at `0x150`, over the first 336 bytes.
+
+The chain is: fixed Amazon key at `0x44ea7450` authenticates the certificate; the certificate's
+key authenticates the 256-byte unlock code; and the message that gets signed is derived from
+the eFuse device identifier, so a certificate is bound to one unit.
+
+There is no magic number and no TLV. The only structural checks are `cmp x2, #0x250` on the
+certificate (`0x44e148ac`) and `cmp w1, #0x100` on the unlock code (`0x44e149b8`).
 
 ## Next measurement
 

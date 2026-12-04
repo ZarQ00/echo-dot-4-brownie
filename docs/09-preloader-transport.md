@@ -92,8 +92,9 @@ anything Amazon did not sign.
    rodata carries `flash:unlock`, `flash:otucert`, `flash:otucode` with
    `amzn_verify_onetime_unlock_code` / `amzn_verify_code_internal` behind them. The open
    question is whether the certificate is anchored to an Amazon root or supplied by the
-   caller. No embedded X.509 certificate was found in `uboot.img`, which makes "supplied"
-   plausible and worth disassembling. This is offline work on an image we already have.
+   caller. **It is anchored**: a fixed RSA-2048 public key at `0x44ea7450` authenticates the
+   certificate's own key, so a self-signed certificate does not pass. See
+   `docs/10-otucert-accepted.md`. This was offline work on an image we already have.
 2. **`oem` surface.** Closed in testing: every subcommand returns `restricted command` on a
    locked unit, including read-only ones.
 3. **Physical NAND access.** Requires identifying the package and reading it with a

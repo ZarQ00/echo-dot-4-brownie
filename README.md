@@ -49,8 +49,9 @@ Companion device used for comparison: Echo Dot 5 (`cannoli`, MT8519), same build
 6. **One flash handler does accept input.** `flash:otucert` takes a base64 payload that
    decodes to exactly 592 bytes and answers `OKAYsuccess` — 592 bytes of random noise
    included. It validates length, not content, and stages the blob in RAM. The signature
-   check happens later, in a separate cross-check that reads a public key which is zero in
-   this build (`docs/10-otucert-accepted.md`).
+   check happens later, in a separate cross-check: the certificate must carry a public key
+   signed by a fixed RSA-2048 key embedded in `uboot.img`, so a self-signed certificate does
+   not pass (`docs/10-otucert-accepted.md`).
 
 ## The wall
 
