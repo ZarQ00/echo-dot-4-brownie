@@ -73,3 +73,54 @@ What is still missing is the *other* half:
 
 A boot log from a known-good unit is still the single most useful thing a contributor could
 send us.
+
+## The four pads beside the SoC: measured 2026-12-04
+
+Four small pads sit next to the MediaTek package. Measured DC against chassis, device powered
+and idle:
+
+| pad | reading | reading |
+|---|---|---|
+| A | **3.3 mV** | GND (probe offset, not a real rail) |
+| B | 1.70 V | 1.8 V-domain line, idle high |
+| C | 1.70 V | 1.8 V-domain line, idle high |
+| D | 1.70 V | 1.8 V-domain line, idle high |
+
+So the layout is the usual four-pad debug footprint: **GND + three 1.8 V-domain pads** —
+almost certainly VCC (the reference rail), TX and RX. The VCC pad exists precisely so an
+adapter knows what voltage to speak.
+
+**Three of these cannot be told apart by DC level.** VCC is a hard rail; TX and RX are
+push-pull outputs sitting idle high. The discriminator is a load: 1 kΩ from each pad to GND
+(1.8 mA, harmless). The rail sags by tens of millivolts at most; a driven output or a weak
+pull-up collapses.
+
+### The ESP32-S3 cannot listen to this directly
+
+GPIO `VIH` on an ESP32-S3 running at 3.3 V is **0.75 × VDD ≈ 2.45 V**. A 1.70 V idle-high
+line sits in the undefined band between `VIL(max) ≈ 0.83 V` and `VIH(min)`. It may read,
+it may not, and when it does it can read *wrong* — corrupted bytes that look like a baud
+mismatch. At 921600 one bad bit per byte is enough to make the log useless.
+
+This is why the listening tap needs a level translator too, not just the transmit path:
+
+- **74LVC1T45 ×2** (or one 74LVC2T45): VCCA from the Dot's **VCC pad** (1.7–1.8 V),
+  VCCB 3.3 V, DIR strapped per channel. `VCCA` range is 1.65–5.5 V, so 1.7 V is in spec.
+  Feeding `VCCA` from the pad makes the translator track the device's own IO rail.
+- **BSS138 bidirectional module** as the cheap option: works 1.8 ↔ 3.3 V, but its 10 kΩ
+  pull-ups give ~200 ns edges against ~1.08 µs bit times — workable, less margin.
+- **Not** a resistive divider: it lowers the level further and guarantees failure.
+- Bench hack, listen-only: 2N3904 with 10 kΩ base, 10 kΩ collector pull-up to 3.3 V. Inverts;
+  compensate in software. Fine at 921600 if leads are short.
+
+### Wiring order
+
+1. Load test → identify VCC. Mark it.
+2. Translator with `VCCA` on that pad, **Dot → ESP32 direction only**.
+3. ESP32 RX on one of the two remaining pads, capture a full boot. Text ⇒ that is TX.
+   No text ⇒ try the other one.
+4. Do **not** connect the ESP32 TX to the Dot yet: two push-pull outputs on one net is
+   contention, and reading `bootdelay` does not need it.
+
+The ESP32-S3 GPIO is 5 V-intolerant but 1.7 V is not a damage risk — the failure here is
+functional (threshold), not electrical.
