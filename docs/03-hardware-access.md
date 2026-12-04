@@ -79,7 +79,7 @@ send us.
 Four small pads sit next to the MediaTek package. Measured DC against chassis, device powered
 and idle:
 
-| pad | reading | reading |
+| pad | reading | what it is |
 |---|---|---|
 | A | **3.3 mV** | GND (probe offset, not a real rail) |
 | B | 1.70 V | 1.8 V-domain line, idle high |
