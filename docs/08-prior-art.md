@@ -110,15 +110,19 @@ was found.
 - **Home Assistant community** — a Crumpet firmware analysis thread corroborates that known
   exploits are patched on that generation.
 
-## The single data point that changes everything
+## The single data point that changes everything (answered on our unit)
 
-Nobody, anywhere found in this survey, has reported what a **Dot 4** enumerates as on USB.
+Nobody else found in this survey has reported what a **Dot 4** enumerates as on USB. We have,
+and it is now measured rather than guessed (`docs/09-preloader-transport.md`):
 
-- `0E8D:0003` would mean MediaTek **bootrom** is reachable → `mtkclient` and the bootrom
-  exploit family become a real research path.
-- `0E8D:2000` would mean **preloader** USB only → read-only conversation with the flash
-  tooling, no bootrom override.
-- Nothing at all would mean the USB port is not wired to the SoC's download interface in
-  retail configuration, and the project moves to test pads and eMMC/NAND work.
+- `0E8D:2000` — MediaTek **preloader**, in a short window after power-on. It speaks the full
+  MediaTek download protocol and accepts an upload.
+- `1949:02B0` — Amazon **fastboot** gadget (`USB download gadget`).
+- `0E8D:0003` — MediaTek **bootrom**: **never observed**, in 255 enumerations including a
+dedicated button-combination sweep.
 
-One `lsusb` line from one opened unit settles which of the three worlds we are in.
+So the bootrom world is closed for this device, and the preloader world is open but
+signature-gated: the genuine OTA payload loads with status `0x0000`, a modified one returns
+`0xFFF3` even with its FIT hash recomputed. That is the shape of the wall, and it is worth
+reporting precisely because the alternative — "nobody has looked" — invites people to spend
+weeks re-deriving it.

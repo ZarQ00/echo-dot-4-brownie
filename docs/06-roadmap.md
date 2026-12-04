@@ -7,19 +7,35 @@ cost/benefit, cheapest and least destructive first.
 
 - [ ] Collect boot UART logs from other `brownie` units. The pads are documented; the output
       is not. Everything downstream depends on knowing where the console dies.
-- [ ] Enumerate `lsusb` behaviour across boot states: cold boot, holding action button,
-      holding both volume keys, USB attached at power-on. We need one `0E8D:*` hit.
+- [x] Enumerate USB behaviour across boot states: cold boot, holding action button,
+      holding both volume keys, USB attached at power-on. **Done, 2026-11-26** — 255
+      enumerations, 79 of them in a dedicated combo sweep. Only `0E8D:2000` and `1949:02B0`.
+      No `0E8D:0003` at any point. Results in `docs/09-preloader-transport.md`.
 - [ ] Diff `brhgptlk_*` (all four copies) between `brownie` and `cannoli` to locate the BL2
       key material that `cannoli` has at `0x353E8`.
 - [ ] Confirm whether the four `brhgptlk` copies differ from each other. If they are slots,
       there may be a fallback slot we can influence.
 
-## Track B — bootrom / preloader (weeks, medium risk)
+## Track B — bootrom / preloader (closed as far as it can go)
 
-- [ ] Determine whether MT8512 retail units expose MediaTek bootrom (`0E8D:0003`). If yes,
-      the `mtkclient` toolchain applies and the situation changes completely.
-- [ ] If USB download is reachable, test whether `D7`/`D5` are accepted before verification.
-      This is the exact question that decides the whole project.
+- [x] Determine whether MT8512 retail units expose MediaTek bootrom (`0E8D:0003`). **No.**
+      Closed by measurement: 255 enumerations, zero hits.
+- [x] If USB download is reachable, test whether it is accepted before verification. **It is
+      reachable** (`0E8D:2000`, full MediaTek download protocol, 948 responses / 0 errors)
+      and **it verifies an RSA signature**: genuine image `0x0000`, modified image `0xFFF3`
+      even with the FIT hash recomputed. See `docs/09-preloader-transport.md`.
+- [ ] Identify which key the preloader verifies against and where it lives. We have no copy
+      of the preloader (it is not in the OTA and bootrom access is unavailable), so this may
+      only be answerable from a physical NAND dump.
+
+## Track B2 — vendor unlock path in U-Boot (offline, no device risk)
+
+- [ ] Disassemble `amzn_verify_code_internal` in `uboot.img` and answer one question: is the
+      unlock certificate **anchored** to an Amazon root, or **supplied by the caller**? No
+      embedded X.509 certificate was found in the image, which makes "supplied" plausible.
+- [ ] `getvar:unlock_code` answers while locked. Determine what it is derived from and
+      whether `flash:otucert` / `flash:otucode` are dispatched before the `flash:` gate.
+      Any `flash:` probe writes state — needs the owner's explicit go-ahead, one shot.
 
 ## Track C — U-Boot (weeks, low risk to the unit)
 
@@ -31,8 +47,8 @@ cost/benefit, cheapest and least destructive first.
 
 ## Track D — hardware (last resort)
 
-- [ ] Identify the eMMC package and locate test pads.
-- [ ] Read the eMMC off-chip with a programmer, on a sacrificial unit.
+- [ ] Identify the NAND package and locate test pads.
+- [ ] Read the NAND off-chip with a programmer, on a sacrificial unit.
 - [ ] Note: publicly circulated advice for this model is "software older than May 2026 plus
       BGA skills". Treat that as a rumour until someone documents it.
 

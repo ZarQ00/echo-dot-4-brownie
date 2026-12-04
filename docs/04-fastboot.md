@@ -38,8 +38,14 @@ Two things are now settled:
 That distinction matters: it tells us an unlock has to arrive *before* this stage, because
 this stage will never grant it.
 
-## Open question
+## Open question (answered)
 
-Whether `fastboot` here is entered from LK only, or whether a key combination reaches a
-MediaTek bootrom mode first. If the latter exists on retail units, `mtkclient`-class tools
-become relevant. So far we have not seen `0E8D:*` enumerate.
+Whether a key combination reaches a MediaTek bootrom mode before LK. **It does not.** Across
+255 recorded enumerations, including a dedicated sweep of button combinations, the device
+exposes exactly two USB identities: `0E8D:2000` (preloader) and this `1949:02B0` fastboot
+gadget. `0E8D:0003` — bootrom — never appears. See `docs/09-preloader-transport.md`.
+
+That closes the `mtkclient`/`kamakiri` route by measurement, not by assumption: there is no
+bootrom stage on this hardware to hand a payload to. The preloader download path does exist
+and does accept a transfer, but it verifies an RSA signature and returns `0xFFF3` for any
+modified image.

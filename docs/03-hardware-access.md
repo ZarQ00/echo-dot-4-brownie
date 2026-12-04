@@ -55,11 +55,21 @@ a working fastboot session (see `docs/04-fastboot.md`). That is the useful part 
 document: **you do not need to keep the unit open on a bench with a soldered adapter** once
 the pads are identified.
 
-## What we could not get
+## What the USB path actually gives us
 
-- A preloader or bootrom USB mode (`0E8D:0003`, `0E8D:2000`) on the host side.
-- Any UART output before U-Boot. Either the console is disabled in the preloader, or the
-  pads we found are not the preloader console.
+Corrected 2026-12-04: the pads **do** carry the SoC's USB, and the Dot does enumerate.
+Across 255 recorded enumerations only two identities appear — `0E8D:2000`
+(`MT65xx Preloader`) and `1949:02B0` (`USB download gadget`, fastboot). `0E8D:0003`
+(bootrom) never appears. Full measurements and consequences: **`docs/09-preloader-transport.md`**.
 
-A boot log from a known-good unit is the single most useful thing a contributor could send
-us right now.
+What is still missing is the *other* half:
+
+- Any UART output before U-Boot. Either the console is disabled in the preloader, or there
+  are no UART pads on this board at all: the six-contact cluster under the rubber pad is a
+  manufacturing test/programming face carrying USB, 12 V and GND, not a console.
+  `console=ttyS0,921600` is compiled into the DTB for the MT8518 config, so if a console
+  exists on an MT8512 unit it is at a different base address and would need a pad we have
+  not located.
+
+A boot log from a known-good unit is still the single most useful thing a contributor could
+send us.

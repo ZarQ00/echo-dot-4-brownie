@@ -19,6 +19,7 @@ open an issue — duplicates are cheap, wasted weeks are not.
 | Codename | `brownie` |
 | SoC | MediaTek **MT8512** (NAND variant), per OTA filename `..._mt8512_nand-...` |
 | Firmware analysed | FireOS 6.5.7.5, build **8349**, OTA `13323246980` |
+| USB identity | `0E8D:2000` preloader (brief window at power-on) and `1949:02B0` fastboot |
 | OTA size / sha256 | 128,681,684 B / `8e928cc7f1897642e2031078fd2ddb02d32b4799f6eb88a58d539360dacd59f5` |
 
 Companion device used for comparison: Echo Dot 5 (`cannoli`, MT8519), same build 8349.
@@ -32,24 +33,30 @@ Companion device used for comparison: Echo Dot 5 (`cannoli`, MT8519), same build
    Amazon verification functions (`amzn_verify_unlock`, `amzn_verify_onetime_unlock_code`,
    `fit_config_check_sig`) exist in `brownie`'s `uboot.img` (`docs/02-firmware-diff.md`,
    `docs/05-cve-2026-46728.md`).
-3. **Hardware access works.** UART pads located; an ESP32-S3 USB↔TCP bridge gives us a
-   real fastboot session with the device (`docs/03-hardware-access.md`).
+3. **Hardware access works, by USB not UART.** No console was found: the six-pad cluster
+   under the rubber base is a manufacturing test/programming face carrying USB, 12 V and
+   GND. An ESP32-S3 acting as USB host on those pads enumerates the device and drives a real
+   fastboot session (`docs/03-hardware-access.md`).
 4. **But the bootloader is locked down.** `fastboot 0.4` answers, `max-download-size`
    is `0x01e00000` (30 MB), yet the command set is restricted: no `flash:`, no `unlock`
    without an Amazon-signed token (`docs/04-fastboot.md`).
-5. **The Dot 5 entry point is absent here.** 4th-gen Echos do not ship a preloader in the
-   OTA, so the "upload and jump" route used on `cannoli` has no equivalent artefact to
-   attack (`docs/05-cve-2026-46728.md`).
+5. **The preloader download mode exists and is signature-gated.** Across 255 enumerations
+   the device exposes only `0E8D:2000` (preloader) and `1949:02B0` (fastboot) — never
+   `0E8D:0003` bootrom. The preloader speaks the full MediaTek download protocol and accepts
+   an upload, then returns `0x0000` for the genuine OTA payload and `0xFFF3` for a modified
+   one, even with the FIT hash recomputed. Signature, not hash
+   (`docs/09-preloader-transport.md`).
 
 ## The wall
 
 Every path ends at the same place: **code must execute before signature verification, and
-we have no primitive that gets us there.** The three candidate doors are listed in
-`docs/06-roadmap.md`:
+the only pre-signature execution stage on this device is an RSA check that rejects
+modifications.** Bootrom is not exposed on retail units, so the usual MediaTek escape hatch
+does not exist here. The remaining doors are listed in `docs/06-roadmap.md`:
 
-- preloader / bootrom behaviour of the MT8512 over USB,
-- the per-device key material inside `brhgptlk_*` (BL2/LK),
-- off-chip eMMC access (BGA rework).
+- the vendor unlock path in U-Boot — is the certificate anchored, or supplied? (offline)
+- the key material inside `brhgptlk_*` (BL2/LK),
+- physical NAND access on a sacrificial unit.
 
 ## Prior art and open threads
 
@@ -67,12 +74,15 @@ of public work, and it has an advantage we do not: on some units the bootrom ans
 
 The highest-value contributions right now:
 
-1. **A UART/boot log from a Dot 4 that still boots**, captured from the pads described in
-   `docs/03-hardware-access.md`. We need to see what the preloader prints before U-Boot.
-2. **Photos of a `brownie` mainboard**, both sides, macro, so we can identify the eMMC and
-   the test pads.
-3. **Any Dot 4 that reaches a MediaTek bootrom mode** (`0E8D:0003` / `0E8D:2000` in `lsusb`)
-   — that would flip the whole project.
+1. **A UART/boot log from a Dot 4 that still boots.** We have not obtained a single byte
+   before U-Boot on our unit, and the six-pad cluster turned out to be a USB/power test face
+   rather than a console. If you have found a working console pad, that is the highest-value
+   contribution available.
+2. **Photos of a `brownie` mainboard**, both sides, macro, and in particular the NAND package
+   marking, so we can identify the chip and plan a physical read.
+3. **Disassembly help on `amzn_verify_code_internal`** in `uboot.img` — specifically whether
+   the unlock certificate is anchored to an Amazon root or supplied by the caller. Offline,
+   no hardware needed. See `docs/06-roadmap.md`, Track B2.
 4. Independent verification of our firmware diff. Reproduce it and tell us where we are wrong.
 
 Open an issue with logs, or a PR against `docs/`.
@@ -80,7 +90,7 @@ Open an issue with logs, or a PR against `docs/`.
 ## Repository layout
 
 ```
-docs/       findings, one topic per file (08 = prior art on neighbouring models)
+docs/       findings, one topic per file (08 = prior art, 09 = preloader transport)
 tools/      scripts we actually used (UART logger, ESP32 bridge)
 capturas/   raw capture logs referenced by the docs
 ```

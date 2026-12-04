@@ -55,14 +55,19 @@ dependent, not SoC dependent, so it is structurally applicable to `brownie`, inc
 `-recovery` configs.
 
 **But** the Dot 5 exploit reaches that code through a preloader that exposes USB serial
-`0E8D:2000` and accepts `D7` (upload) / `D5` (jump) without authentication. `brownie` has no
-preloader in the OTA and, in our hardware tests, does not expose that mode (see
-`docs/03-hardware-access.md` and `docs/04-fastboot.md`).
+`0E8D:2000` and accepts `D7` (upload) / `D5` (jump) without authentication. `brownie`'s
+preloader exposes the same mode and accepts the same commands — and then rejects the image:
+the genuine OTA payload loads with status `0x0000`, a modified one returns `0xFFF3` even with
+the FIT hash recomputed (see `docs/09-preloader-transport.md`). The difference between the
+two devices is not the transport, it is that the Dot 4 verifies a signature where the Dot 5
+does not.
 
 ## Unknowns
 
 1. Does the MT8512 preloader perform signature verification before accepting a download?
-   We have not been able to reach it.
+   **Yes.** Measured: `0xFFF3` for a modified image with a recomputed hash, `0x0000` for the
+   genuine one. See `docs/09-preloader-transport.md`. What is *not* known is which key it
+   verifies against and where that key lives.
 2. Where is the per-device key material in `brhgptlk_*`? On `cannoli` it sits at `0x353E8`
    in BL2; the equivalent location in `brownie` has not been located.
 
