@@ -53,6 +53,12 @@ we have no primitive that gets us there.** The three candidate doors are listed 
 
 ## Prior art and open threads
 
+**Full survey: [`docs/08-prior-art.md`](docs/08-prior-art.md)** — what has been tried on
+`biscuit`, `donut`, `crumpet`, `cannoli` and why it does or does not transfer to `brownie`.
+Short version: the dividing line is storage type plus whether the OTA ships a preloader.
+The closest neighbour (`crumpet`, raw NAND, MT8167/MT8516) is still unrooted after months
+of public work, and it has an advantage we do not: on some units the bootrom answers.
+
 - `bboe/firebreak` — issue **#211** (Echo Dot 4 / `brownie`): *"there is no current unlock available."*
 - `Gamer92000/echo-dot-assist` — issue **#91** and `devices/MODELS.md`: `brownie` = *"no known exploit yet"*.
 - `R0rt1z2` MediaTek exploits (`amonet`, `kamakiri`, `saiyaku`) — the basis of existing Echo unlocks, none ported to `brownie`.
@@ -74,7 +80,7 @@ Open an issue with logs, or a PR against `docs/`.
 ## Repository layout
 
 ```
-docs/       findings, one topic per file
+docs/       findings, one topic per file (08 = prior art on neighbouring models)
 tools/      scripts we actually used (UART logger, ESP32 bridge)
 capturas/   raw capture logs referenced by the docs
 ```
