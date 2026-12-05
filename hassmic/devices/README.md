@@ -9,7 +9,7 @@ Model B7W64E (the unit itself reports `ro.product.model` = `AEOBN`), MediaTek MT
 **Status (2026-12-05): the port runs, on one unit.** Rooted by hand through Firebreak's preloader
 window, that unit boots `hassmic` from `system_b` as a satellite: Pryon's wake word, the
 microphones, the speaker, the ring through stock's `ledcontroller` (the reduced table of
-`/system/etc/hassmic-led-table.json`, see `patches/`), and the ring as an RGB `light` in
+`/system/etc/hassmic-led-table.json`, see `../../patches/`), and the ring as an RGB `light` in
 Home Assistant, with SELinux enforcing. The signed OTA push path was exercised on it too:
 `boot.sh` prefers the update under `/data/local/hassmic/ota/`, and `ota/tries` goes from 1 to 0
 once the daemon stays up a minute. One unit is a first data point, not a release: there is no
@@ -104,9 +104,13 @@ done on one Echo Dot 4 by hand:
 by `boot.sh`; that is the path tried here. A copy the Echo promotes into the image itself (a
 `factory` copy) is refused while the image's `/init.hassmic.rc` differs from the bundle's, and
 `sysinstall.sh` says so ("The boot integration changed: flash a matching firmware image
-first"). On a unit whose image was patched by hand — this one keeps adb over TCP, the repo's
-`hassmic.rc` does not — that is the check doing its job, not a fault: rebuild the image with the
-bundle's `hassmic.rc` to get factory copies too.
+first"). The unit's first image was patched by hand (it kept adb over TCP, the repo's `hassmic.rc`
+does not) and hit exactly that, which is the check doing its job. The image flashed since
+(`bundle-v9`) carries the repository's `hassmic.rc` and `prepare.sh`, so the bundle and the image
+are the same integration and the promotion is accepted: on the unit,
+`sysinstall.sh factory /data/local/hassmic/ota/current` answers
+`factory copy is 2026.12.05.030908+411cf46`. adb over TCP is still there: it comes back from
+`lockdown.sh` reading `ADB_WIFI=1` in `/data/local/hassmic/hassmic.conf`, not from the rc.
 
 Do not adapt laser's eMMC steps: brownie has no eMMC, no `system_a` ext4 image and no
 `firebreak unlock --device laser` equivalent.

@@ -38,7 +38,7 @@ could not be justified from evidence are marked **PENDIENTE** rather than guesse
 | `UX_SERVICE` | `uxeventd` | `uxeventd` | `svcs.txt` | running |
 | `SETUP_SERVICES` | three `oobed_*` | same three | `services_defined.txt`, `svcs.txt` | all defined in `init.oobe.puffin.rc`; `oobed_on_press`/`oobed_on_no_nw` were not running at the sample |
 | `WIFI_SERVICE` | `wifisvc` | `wifisvc` | `svcs.txt` | running |
-| `WLAN` | `wlan0` | `wlan0` | `net.txt` | MAC `2c:71:ff:0a:83:61` |
+| `WLAN` | `wlan0` | `wlan0` | `net.txt` | MAC `<the unit's MAC>` |
 | `WIFI_AWAKE` | `ENFORCE_POWER_MODE 0` | same | `misc2.txt` | the same `wlan_mt76x3_sdio` driver; `get_power_mode` answers "enforce power mode 0 / system power mode: 0" |
 | `WPA_SOCKETS` | `/data/misc/wifi/sockets` | same | `ubifs_labels.txt` | label `u:object_r:wpa_socket:s0` present |
 | `KMOD` | `hassmic_rcpi4m.ko` | same | `modules.txt` | same driver and kernel; `Module.symvers` is laser's (the 21 CRCs checked identical, `device.mk`) |
@@ -200,10 +200,14 @@ Two deviations from "the same as laser", both written down where they belong:
 - **kconfig**: the unit's config enables `CC_STACKPROTECTOR_STRONG`, which the module toolchain
   (arm-eabi-gcc 4.8) cannot compile (`unrecognized command line option`). Off for the module;
   vermagic and the symbol CRCs do not change (the non-module build is unaffected).
-- **factory copy**: `sysinstall factory` refuses with "The boot integration changed: flash a
-  matching firmware image first" because the flashed image's `/init.hassmic.rc` is the
-  hand-patched one (it keeps adb over TCP 5555) while the bundle's is the repository's.
-  Expect this until the image and the bundle come from the same commit; it is not damage.
+- **factory copy**: *settled 2026-12-05*. `sysinstall factory` used to refuse with "The boot
+  integration changed: flash a matching firmware image first": the flashed image's
+  `/init.hassmic.rc` was the hand-patched one (adb over TCP 5555, `seed-conf.sh`) while the
+  bundle's was the repository's. `bundle-v9` is the same image rebuilt with the repository's
+  `hassmic.rc` (md5 `dd07bffd…`) and `prepare.sh`, flashed over `system_b`, and the promotion is
+  accepted now: `sysinstall.sh factory /data/local/hassmic/ota/current` → `factory copy is
+  2026.12.05.030908+411cf46`, also after a reboot. adb over TCP survives it because
+  `lockdown.sh` reopens 5555 from `ADB_WIFI=1` in `/data/local/hassmic/hassmic.conf`.
   `devices/brownie/README.md` ("Updates") has the detail.
 
 ## Still open
