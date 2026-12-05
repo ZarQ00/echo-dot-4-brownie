@@ -93,7 +93,8 @@ Short version: the dividing line is storage type plus whether the OTA ships a pr
 The closest neighbour (`crumpet`, raw NAND, MT8167/MT8516) is still unrooted after months
 of public work, and it has an advantage we do not: on some units the bootrom answers.
 
-None of the work here exists in a vacuum. Thank you to:
+The route we used, the tools it needed, and most of what made this take one night instead
+of another month came from other people:
 
 - **HuskerMinion** — published the route that actually got in, in
   [`bboe/firebreak#211`](https://github.com/bboe/firebreak/issues/211) and
