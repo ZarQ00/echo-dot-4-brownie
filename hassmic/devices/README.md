@@ -9,7 +9,7 @@ Model B7W64E (the unit itself reports `ro.product.model` = `AEOBN`), MediaTek MT
 **Status (2026-12-05): the port runs, on one unit.** Rooted by hand through Firebreak's preloader
 window, that unit boots `hassmic` from `system_b` as a satellite: Pryon's wake word, the
 microphones, the speaker, the ring through stock's `ledcontroller` (the reduced table of
-`/system/etc/hassmic-led-table.json`, see `patches/`), and the ring as an RGB `light` in
+`/system/etc/hassmic-led-table.json`, see `../../patches/`), and the ring as an RGB `light` in
 Home Assistant, with SELinux enforcing. The signed OTA push path was exercised on it too:
 `boot.sh` prefers the update under `/data/local/hassmic/ota/`, and `ota/tries` goes from 1 to 0
 once the daemon stays up a minute. One unit is a first data point, not a release: there is no
