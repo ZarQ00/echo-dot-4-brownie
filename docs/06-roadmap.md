@@ -1,7 +1,9 @@
 # 06 — Roadmap and open questions
 
-Status at 2026-12-04: **blocked on first-stage execution.** Work below is ordered by
-cost/benefit, cheapest and least destructive first.
+Status at 2026-12-05: **first stage done.** The unit is rooted through the preloader window
+(the route in [`13-laser-route-brownie.md`](13-laser-route-brownie.md)) and runs a local
+Home Assistant satellite ([`14-hassmic-on-brownie.md`](14-hassmic-on-brownie.md)). The
+tracks below are kept as written, with their outcomes; what remains open is at the end.
 
 ## Track A — information (days, no risk)
 

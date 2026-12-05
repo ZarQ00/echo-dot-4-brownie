@@ -2,6 +2,23 @@
 
 All dates UTC. Newest first. This file is the short version; details live in `docs/`.
 
+## 2026-12-05 — Rooted unit now runs a local voice satellite
+
+- The unit is rooted (the laser route from `docs/13`), slot B, SELinux enforcing, slot A
+  intact. On top of it, `hassmic` runs as a permanent Home Assistant satellite: wake word,
+  mic, speaker, and the light ring as an RGB `light` entity. `docs/14`.
+- Four brownie-specific findings: the daemon SIGSEGVs in `u:r:hassmic:s0` behind a
+  `dontaudit` (runs as `su` instead); `ringlive.c`'s 64 KiB buffer never parses the 119396 B
+  HAL brightness table (reduced flat table, 15299 B); `ring.c` looks for the stock layer
+  config root-relative in `/system/etc`, not in `led-resources/`; and the 657 animations
+  cannot be installed on a full squashfs, so they are baked into `system_b`.
+- Boot: the Amazon client was being started at every boot only to be stopped again. The
+  stock init triggers now require `property:hassmic.alexa=1`, which is `0` at boot. Daemon up
+  4.1 s earlier, self test 6.1 s earlier, and the `micAsr ... status 110` reopen is gone.
+- Updates without the cable: `/system/hassmic/update.pub` baked in, so the project's signed
+  OTA push on TCP 28929 works. The private key stays off the device.
+- README credits every thread and project this stands on.
+
 ## 2026-12-04 — Tooling published; CVE-2026-46728 marked inert on `brownie`
 
 - `tools/` now carries the host side of the setup: tunnel client and MediaTek handshake

@@ -1,6 +1,10 @@
 # Echo Dot 4 (`brownie`) — unlock research log
 
-**Status: BLOCKED — no public unlock exists as of 2026-12-04.**
+**Status: ROOTED on one unit as of 2026-12-05** — slot B, SELinux enforcing, stock slot A kept
+and recoverable. The entry was the route HuskerMinion published (ported and reproduced here,
+see [`docs/13`](docs/13-laser-route-brownie.md)); the device now runs a local Home Assistant
+voice satellite with no Amazon daemon alive ([`docs/14`](docs/14-hassmic-on-brownie.md)).
+The bootloader itself is still locked, and no *public* unlock exists upstream.
 
 This repository is a public lab notebook for reverse-engineering the Amazon Echo Dot
 4th generation. The goal is a bootloader unlock and root, so the device can run a local
@@ -55,6 +59,20 @@ Companion device used for comparison: Echo Dot 5 (`cannoli`, MT8519), same build
    signed by a fixed RSA-2048 key embedded in `uboot.img`, so a self-signed certificate does
    not pass (`docs/10-otucert-accepted.md`).
 
+## It runs (2026-12-05)
+
+On one `brownie`: bootloader lock bypassed through the preloader window, `system_b` replaced,
+root USB adb, SELinux enforcing, slot A untouched. On top of that,
+[`hassmic`](https://github.com/Gamer92000/echo-dot-assist) runs as a permanent Home Assistant
+satellite — wake word, microphone, speaker, the light ring exposed as an RGB `light` entity —
+with the Amazon client never started at all and an egress lock that only lets the device reach
+private addresses.
+
+Everything brownie-specific that a plain `install-system.sh` does not cover — a 64 KiB buffer
+against a 119 kB brightness table, where `ring.c` really looks for the stock layer config, a
+SIGSEGV hidden behind a `dontaudit`, and 4–6 s of every boot spent starting Amazon's client
+only to stop it — is in [`docs/14-hassmic-on-brownie.md`](docs/14-hassmic-on-brownie.md).
+
 ## The wall
 
 Every path ends at the same place: **code must execute before signature verification, and
@@ -67,7 +85,7 @@ does not exist here. The remaining doors are listed in `docs/06-roadmap.md`:
 - the key material inside `brhgptlk_*` (BL2/LK),
 - physical NAND access on a sacrificial unit.
 
-## Prior art and open threads
+## Prior art, threads and credits
 
 **Full survey: [`docs/08-prior-art.md`](docs/08-prior-art.md)** — what has been tried on
 `biscuit`, `donut`, `crumpet`, `cannoli` and why it does or does not transfer to `brownie`.
@@ -75,9 +93,29 @@ Short version: the dividing line is storage type plus whether the OTA ships a pr
 The closest neighbour (`crumpet`, raw NAND, MT8167/MT8516) is still unrooted after months
 of public work, and it has an advantage we do not: on some units the bootrom answers.
 
-- `bboe/firebreak` — issue **#211** (Echo Dot 4 / `brownie`): *"there is no current unlock available."*
-- `Gamer92000/echo-dot-assist` — issue **#91** and `devices/MODELS.md`: `brownie` = *"no known exploit yet"*.
-- `R0rt1z2` MediaTek exploits (`amonet`, `kamakiri`, `saiyaku`) — the basis of existing Echo unlocks, none ported to `brownie`.
+None of the work here exists in a vacuum. Thank you to:
+
+- **HuskerMinion** — published the route that actually got in, in
+  [`bboe/firebreak#211`](https://github.com/bboe/firebreak/issues/211) and
+  [`Gamer92000/echo-dot-assist#305`](https://github.com/Gamer92000/echo-dot-assist/discussions/305),
+  with the `brownie-laser-port` bundle. Everything in `docs/13` is a verification of their work
+  on our own unit and our own copy of the OTA.
+- **`bboe/firebreak`** — the tool and the issue tracker where the Dot 4 thread lives. The
+  preloader transport work in `docs/09` stands on it; we run
+  [@Gamer92000's fork](https://github.com/Gamer92000/firebreak) with `laser-os-builder`.
+- **`Gamer92000`** — [`echo-dot-assist`](https://github.com/Gamer92000/echo-dot-assist): the
+  hassmic daemon, the install classes, the OTA push design, and the porting notes for `laser`
+  and `cannoli` that made a `brownie` port a matter of reading rather than inventing. Also
+  issue #91 and `devices/MODELS.md`, which correctly said `brownie` was unrooted when we started.
+- **`R0rt1z2`** — `amonet`, `kamakiri`, `saiyaku`: the MediaTek exploit lineage behind every
+  Echo unlock so far, none of which transfers here, all of which taught us where to look.
+- **`bkerler/mtkclient`** — the download-agent protocol documentation and the DA we used to
+  talk to `0E8D:2000` before we had any of our own.
+- **XDA thread 4808559** — the Echo Gen 4 pinout research that put us on the right pads,
+  even though it covers the full-size Echo and not the Dot.
+
+If you are working a `brownie` and something here is wrong, that is the most useful thing you
+can tell us.
 
 ## How to help
 
