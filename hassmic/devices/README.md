@@ -9,7 +9,7 @@ Model B7W64E (the unit itself reports `ro.product.model` = `AEOBN`), MediaTek MT
 **Status (2026-12-05): the port runs, on one unit.** Rooted by hand through Firebreak's preloader
 window, that unit boots `hassmic` from `system_b` as a satellite: Pryon's wake word, the
 microphones, the speaker, the ring through stock's `ledcontroller` (the reduced table of
-`/system/etc/hassmic-led-table.json`, see `../../patches/`), and the ring as an RGB `light` in
+`/system/etc/hassmic-led-table.json`, see `patches/`), and the ring as an RGB `light` in
 Home Assistant, with SELinux enforcing. The signed OTA push path was exercised on it too:
 `boot.sh` prefers the update under `/data/local/hassmic/ota/`, and `ota/tries` goes from 1 to 0
 once the daemon stays up a minute. One unit is a first data point, not a release: there is no
@@ -119,9 +119,15 @@ make DEVICE=brownie          # ARM binaries into build/brownie/
 make DEVICE=brownie STUBS=1  # the same, without firmware: stand-ins from stubs/*.syms
 ```
 
-In this checkout neither is present, so the device build stops at the compiler; the exact
-failure is recorded in `PORTING_NOTES.md` ("Build attempt"). The PC build does work:
+Both work in this checkout (NDK r21e, `arm-eabi-4.8` and `linux-4.9.77` are in `toolchain/`):
+`make DEVICE=brownie STUBS=1 all` leaves `build/brownie/hassmic` (3235740 B) and
+`build/brownie/hassmic_rcpi4m.ko` (129656 B) whose vermagic is the unit's own (`4.9.77+ SMP
+preempt mod_unload modversions ARMv7 p2v8`) — that is what makes Wi-Fi motion load. The
+non-stub link still wants `firmware/brownie/rootfs/system/lib`, which is not here. The PC build:
 
 ```sh
 make host DEVICE=brownie     # build/hassmic-host with brownie's board.c
 ```
+
+`kconfig` turns `CC_STACKPROTECTOR_STRONG` off for the module only: the unit's config has it,
+arm-eabi-gcc 4.8 has no such option, and vermagic and the symbol CRCs do not change.
