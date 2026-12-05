@@ -109,11 +109,38 @@ image does not: `/system/hassmic/update.pub`, the owner's public key. Without it
 answers `FAILED no update key on this device`. It is now baked in (32 bytes, EdDSA), and
 the private half never leaves the PC.
 
+Then the part that cost an evening: a hand-built `system_b` that starts the daemon
+straight from `main.sh` (as the first images here did) accepts and verifies a push update
+and **never runs it**. The installer ends with `exec sh /system/hassmic/boot.sh firewall`,
+and there was no `boot.sh` on the partition:
+
+```
+sh: /system/hassmic/boot.sh: No such file or directory
+```
+
+The unit also lost `/data/local/hassmic/ota`, which `boot.sh` is what creates, so the next
+push failed earlier still (`FAILED the installer did not answer`). `boot.sh` is the piece
+that picks `/data/local/hassmic/ota/current` over the factory copy, counts three failed
+starts and falls back. `init.hassmic.rc` now starts `boot.sh`, not `main.sh`, and the image
+carries both. After a flash with that in place, the update installed the day before is what
+runs:
+
+```
+HASSMIC_DIR=/data/local/hassmic/ota/current
+sh /data/local/hassmic/ota/current/main.sh satellite
+/data/local/hassmic/ota/current/hassmic -P esphome
+```
+
+and `ota/tries` goes `1` at boot to `0` once `main.sh` has seen the daemon stay up for a
+minute. That counter, not the installer's `OK`, is the proof the update really is in use.
+
 ## What is still missing
 
 - `whisper: no model` — the whisper-detection model is a separate download and lives on
   `/data` (the settings page's "Download from Amazon").
-- plugins are off (`PLUGINS=0` in `hassmic.conf`); the plugin key material is unreadable.
+- plugins are **on** (`PLUGINS=1` in `hassmic.conf`): the daemon runs under `plugrun` and the
+  settings page serves `/plugins/browse`. None is installed — the plugin key material is
+  unreadable on this firmware — so the loader is there and idle.
 - `wifi motion (experimental): not available on this Wi-Fi driver` — expected on MT7663.
 
 ## Not in this repository
