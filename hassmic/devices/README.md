@@ -6,11 +6,16 @@ Model B7W64E (the unit itself reports `ro.product.model` = `AEOBN`), MediaTek MT
 `Amazon/brownie_mt8512_nand/brownie:6.0/NS6575/8349N:user/amz-p,release-keys`
 (`evidence/props.txt`).
 
-**Status (2026-12-04): the port is prepared, not installed and not run.** Every value in this
-directory was read on one rooted research unit over adb, read-only; there is no evidence that
-`hassmic` has ever started on a brownie. Which files show what is mapped in
-[`PORTING_NOTES.md`](PORTING_NOTES.md), and the raw commands and their output are in
-[`evidence/`](evidence/). **Do not flash anything on the strength of this page.**
+**Status (2026-12-05): the port runs, on one unit.** Rooted by hand through Firebreak's preloader
+window, that unit boots `hassmic` from `system_b` as a satellite: Pryon's wake word, the
+microphones, the speaker, the ring through stock's `ledcontroller` (the reduced table of
+`/system/etc/hassmic-led-table.json`, see `patches/`), and the ring as an RGB `light` in
+Home Assistant, with SELinux enforcing. The signed OTA push path was exercised on it too:
+`boot.sh` prefers the update under `/data/local/hassmic/ota/`, and `ota/tries` goes from 1 to 0
+once the daemon stays up a minute. One unit is a first data point, not a release: there is no
+guided setup and the rollback has not been tried. Everything else in this directory was read on
+the unit over adb, read-only; [`PORTING_NOTES.md`](PORTING_NOTES.md) maps which file shows what,
+and `evidence/` holds the raw captures.
 
 - **Storage**: NAND with UBI volumes, no eMMC and no GPT (`evidence/storage.txt`,
   `evidence/mtd.txt`): `uboot_a`/`uboot_b`, `boot_a`/`boot_b`, `system_a`/`system_b`,
@@ -43,9 +48,13 @@ directory was read on one rooted research unit over adb, read-only; there is no 
   `otservice`/`connthreadsvc`/`zigbeeservice` (`evidence/bt.txt`,
   `evidence/services_defined.txt`). `board.c` has `radio_rcp = NULL`; there is no
   `THREAD := 1` and no `KMOD_RADIO`.
-- **Wi-Fi motion**: the same `wlan_mt76x3_sdio` driver as laser's, on the same kernel
+- **Wi-Fi motion**: works. The same `wlan_mt76x3_sdio` driver as laser's on the same kernel
   (`4.9.77+`, module versions; `evidence/modules.txt`), so the module is built the same way
-  (`device.mk`).
+  (`device.mk`); on the unit it loaded and hooked the receive path (`hassmic_rcpi4m:
+  nicRxProcessDataPacket+0x6c (call to nicRxFillRFB) hooked in wlan_mt76x3_sdio`) and the
+  sensor follows the levels in `/proc/hassmic_rcpi4m`. One build deviation: the unit's config
+  has `CC_STACKPROTECTOR_STRONG`, which the module's gcc 4.8 cannot compile — `kconfig` says
+  where and why it is off, and that vermagic and the symbol CRCs do not change.
 - **Firmware image**: no brownie OTA file has been identified or published yet. The unit's
   `ro.build.version.incremental` is `0013323246980` (the same build as laser's and
   cannoli's), but `FIRMWARE_FILE`/`FIRMWARE_SHA256` are deliberately empty — see
@@ -66,21 +75,39 @@ directory was read on one rooted research unit over adb, read-only; there is no 
 
 ## Install
 
-**There is no install route for brownie yet.** The intended one is the class this port is
-written for: like cannoli, brownie's system is a squashfs image in the UBI volume
-`system_b`, so a firmware image has to be built offline with the port's files and the patched
-policy baked in, then written with a working root/unlock route. Neither exists here:
+**No guided setup: the install is manual, and it writes `system_b` alone.** It is the same way
+in as the Echo 4 (`laser`) — [Firebreak](https://github.com/bboe/firebreak)'s preloader window,
+with U-Boot's FIT check falling to CVE-2026-46728 — on a unit already opened for USB, and it was
+done on one Echo Dot 4 by hand:
 
-- no brownie OS builder (cannoli's `cannoli-ubi` class is what `device.conf` names, because
-  it is the only existing UBI/SquashFS class — it is a placeholder, not a tested route);
-- no documented unlock or root route for brownie; Firebreak has no brownie device, and the
-  research unit was already rooted when the evidence was taken (`su` domain,
-  `/init.firebreak.rc` present);
-- no brownie firmware record to build from (see above).
+- **Image**: built offline with this port's files and the patched policy baked into the unit's
+  own system partition (squashfs in the UBI volume `system_b`, read off the Echo as root). No
+  brownie OTA bundle has been published, so `FIRMWARE_FILE`/`FIRMWARE_SHA256` are empty.
+- **Cut into pieces**: `system_b` is one squashfs in UBI, not eMMC, so it is cut into pieces no
+  larger than the partition allows (31457280 bytes). Each piece declares the whole image's size,
+  which is what UBI's map needs here — reading them as sparse `RAW`/`FILL` will not do — and
+  every piece is checked against its sha256 before it is written; the first mismatch stops the
+  install.
+- **The window**: the unit is caught in the preloader, the pieces go to `system_b`, and the Echo
+  boots from slot B. Slot A, `uboot_a`/`uboot_b`, `tee1`/`tee2`, `misc`, `persist` and
+  `userdata` are not written: the stock slot stays as the fallback.
+- **The way back to slot A** was shown by HuskerMinion in
+  [bboe/firebreak#211](https://github.com/bboe/firebreak/issues/211): the preloader window and
+  `misc_image("a")`. Not tried here.
+- **Serial console**: the same thread documents UART **J6**, three pads (GND, a 60 Hz pulse, TX)
+  at **921600 8N1, 1.8 V, TX only**, which shows the preloader and U-Boot. **The TM91 pads are
+  12 V**; a board died there.
+
+**Updates**: a bundle dropped under `/data/local/hassmic/ota/` is verified and started from there
+by `boot.sh`; that is the path tried here. A copy the Echo promotes into the image itself (a
+`factory` copy) is refused while the image's `/init.hassmic.rc` differs from the bundle's, and
+`sysinstall.sh` says so ("The boot integration changed: flash a matching firmware image
+first"). On a unit whose image was patched by hand — this one keeps adb over TCP, the repo's
+`hassmic.rc` does not — that is the check doing its job, not a fault: rebuild the image with the
+bundle's `hassmic.rc` to get factory copies too.
 
 Do not adapt laser's eMMC steps: brownie has no eMMC, no `system_a` ext4 image and no
-`firebreak unlock --device laser` equivalent. See `PORTING_NOTES.md` for what must be worked
-out first.
+`firebreak unlock --device laser` equivalent.
 
 ## Build
 
